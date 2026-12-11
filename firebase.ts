@@ -4,7 +4,8 @@ import { getAuth, signInAnonymously, onAuthStateChanged } from 'firebase/auth';
 
 // Firebase 설정
 const firebaseConfig = {
-  apiKey: "AIzaSyAbH9YUsku0fm8pXjk58rSnFBN5WBnxkhs",
+  // 키를 저장소에 직접 적지 않습니다. Vercel 환경변수 VITE_FIREBASE_API_KEY 에 등록하세요.
+  apiKey: (import.meta as any).env.VITE_FIREBASE_API_KEY || '',
   authDomain: "zombie-b2a13.firebaseapp.com",
   databaseURL: "https://zombie-b2a13-default-rtdb.asia-southeast1.firebasedatabase.app",
   projectId: "zombie-b2a13",

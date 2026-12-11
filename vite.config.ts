@@ -10,9 +10,11 @@ export default defineConfig(({ mode }) => {
         host: '0.0.0.0',
       },
       plugins: [react()],
+      // 보안: 실제 API 키를 define 으로 주입하지 마세요. 값이 브라우저 번들(JS)에 그대로 노출됩니다.
+      // AI 기능을 다시 켜려면 서버 함수(프록시)에서만 GEMINI_API_KEY 를 읽도록 구성하세요.
       define: {
-        'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY),
-        'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY)
+        'process.env.API_KEY': JSON.stringify(''),
+        'process.env.GEMINI_API_KEY': JSON.stringify('')
       },
       resolve: {
         alias: {
